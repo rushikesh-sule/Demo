@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Animated Red Heart</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ffcccc, #ff6666, #ff3333, #cc0000);
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            animation: fadeIn 2s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .heart {
+            font-size: 200px;
+            color: #ff0000;
+            cursor: pointer;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5)) drop-shadow(0 0 40px rgba(255, 0, 0, 0.3));
+            animation: pulse 2s infinite ease-in-out, float 3s infinite ease-in-out, glow 4s infinite alternate;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            position: relative;
+        }
+        .heart:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 30px rgba(255, 0, 0, 0.7)) drop-shadow(0 0 600px rgba(209, 13, 13, 0.5));
+            
+        }
+        .heart.clicked {
+            animation: burst 0.60s ease-out, sparkle 1s ease-out;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes glow {
+            0% { filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5)); }
+            100% { filter: drop-shadow(0 0 30px rgba(255, 0, 0, 0.8)); }
+        }
+        @keyframes burst {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes sparkle {
+            0% { background: radial-gradient(circle, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 100%); }
+            50% { background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%); }
+            100% { background: radial-gradient(circle, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 100%); }
+        }
+        .message {
+            margin-top: 30px;
+            font-size: 28px;
+            font-weight: 300;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            line-height: 1.4;
+            animation: textGlow 3s infinite alternate;
+        }
+        @keyframes textGlow {
+            0% { text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); }
+            100% { text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 255, 255, 0.5); }
+        }
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 0, 0, 0.6);
+            animation: floatUp 5s linear infinite;
+            filter: blur(0.5px);
+        }
+        .floating-heart:nth-child(odd) {
+            animation: floatUp 5s linear infinite, sway 3s infinite ease-in-out;
+        }
+        @keyframes floatUp {
+            from { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            to { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        @keyframes sway {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(20px); }
+        }
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 16px;
+            opacity: 0.8;
+            animation: fadeInUp 2s ease-out 1s both;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .share-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: background 0.3s ease, transform 0.2s ease;
+            font-weight: 500;
+        }
+        .share-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+        .sparkles {
+            position: absolute;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+        }
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        @media (max-width: 768px) {
+            .heart { font-size: 150px; }
+            .message { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floating-hearts"></div>
+    <div class="sparkles" id="sparkles"></div>
+    <div class="heart" id="heart" aria-label="Animated heart">❤️</div>
+    <div class="message">I love you. 💕</div>
+    <div class="footer">
+        <button class="share-btn" onclick="shareMessage()">Share This Love</button>
+    </div>
+    <audio id="heartbeat" preload="auto">
+        <source src="https://www.soundjay.com/misc/sounds/heartbeat-01.wav" type="audio/wav">
+        <!-- Replace with your own audio file for a custom heartbeat sound -->
+    </audio>
+    <script>
+        const heart = document.getElementById('heart');
+        const audio = document.getElementById('heartbeat');
+        const floatingHearts = document.getElementById('floating-hearts');
+        const sparkles = document.getElementById('sparkles');
+
+        // Click event for burst animation, sound, and sparkles
+        heart.addEventListener('click', () => {
+            heart.classList.add('clicked');
+            audio.play();
+            createSparkles();
+            setTimeout(() => heart.classList.remove('clicked'), 500);
+        });
+
+        // Generate floating hearts
+        function createFloatingHeart() {
+            const heartEl = document.createElement('div');
+            heartEl.className = 'floating-heart';
+            heartEl.textContent = '❤️';
+            heartEl.style.left = Math.random() * 100 + 'vw';
+            heartEl.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            floatingHearts.appendChild(heartEl);
+            setTimeout(() => heartEl.remove(), 5000);
+        }
+        setInterval(createFloatingHeart, 1000); // Add a new floating heart every second
+
+        // Create sparkles on click
+        function createSparkles() {
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = (Math.random() * 100) + 'vw';
+                sparkle.style.top = (Math.random() * 100) + 'vh';
+                sparkle.style.animationDelay = (Math.random() * 2) + 's';
+                sparkles.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 2000);
+            }
+        }
+
+        // Share function
+        function shareMessage() {
+            const url = window.location.href;
+            const text = "Check out this animated heart I made! ❤️";
+            if (navigator.share) {
+                navigator.share({ title: 'Big Animated Red Heart', text: text, url: url });
+            } else {
+                navigator.clipboard.writeText(url).then(() => alert('Link copied to clipboard!'));
+            }
+        }
+    </script>
+</body>
+</html>
